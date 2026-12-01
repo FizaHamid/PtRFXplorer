@@ -196,9 +196,10 @@ flowchart TD
     D -- Yes --> F{Stage 2<br/>Sub-classification}
     F --> G[5'-tRF]
     F --> H[3'-tRF]
-    F --> I[i-tRF]
-    F --> J[5'/3'-tRF]
-    F --> J[Leader/Other]
+    F --> I[5'-tRF]
+    F --> J[3'-tRF]
+    F --> J[Leader]
+    F --> J[Other]
     G & H & I & J --> K[Output table<br/>label, class, confidence]
 ```
 
@@ -252,29 +253,12 @@ flowchart LR
 
 ---
 
-## Performance
-
-<!-- TODO: fill with real numbers from your evaluation. Do not leave placeholders in the published version. -->
-
-| Model | Dataset | Accuracy | Precision | Recall | F1 | AUROC |
-|---|---|---|---|---|---|---|
-| PredOFrags (tRF vs. non-tRF) | `<test set>` | - | - | - | - | - |
-| PredOFrags (sub-class) | `<test set>` | - | - | - | - | - |
-| BindOrLie | `<test set>` | - | - | - | - | - |
-
----
-
 ## Citation
 
 If you use PtRFXplorer, please cite:
 
 ```bibtex
-@software{ptrfxplorer,
-  title  = {PtRFXplorer: tRF prediction, sub-classification and target prediction},
-  author = {Hamid, Fiza and <Ananya surname>},
-  year   = {2026},
-  url    = {https://github.com/FizaHamid/PtRFXplorer}
-}
+
 ```
 
 ---
@@ -299,7 +283,7 @@ Distributed under the **MIT License** (<!-- TODO: confirm -->). See `LICENSE` fo
 ## Contact
 
 - Fiza Hamid: <!-- email / GitHub: [@FizaHamid](https://github.com/FizaHamid) -->
-- Ananya: <!-- email / GitHub -->
+- Ananya: <!-- email / GitHub: [@AnanyaSourav] (https://github.com/AnanyaSourav) -->
 - Issues: <https://github.com/FizaHamid/PtRFXplorer/issues>
 
 <p align="center">
