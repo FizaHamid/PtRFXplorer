@@ -282,8 +282,8 @@ Distributed under the **MIT License** (<!-- TODO: confirm -->). See `LICENSE` fo
 
 ## Contact
 
-- Fiza Hamid: <!-- email / GitHub: [@FizaHamid](https://github.com/FizaHamid) -->
-- Ananya: <!-- email / GitHub: [@AnanyaSourav] (https://github.com/AnanyaSourav) -->
+- Fiza Hamid: email / GitHub: [@FizaHamid](https://github.com/FizaHamid) 
+- Ananya Sourav:  email / GitHub: [@AnanyaSourav](https://github.com/AnanyaSourav)
 - Issues: <https://github.com/FizaHamid/PtRFXplorer/issues>
 
 <p align="center">
