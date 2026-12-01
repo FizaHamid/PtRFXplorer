@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,50:203a43,100:2c5364&height=220&section=header&text=PtRFXplorer&fontSize=64&fontColor=ffffff&animation=fadeIn&fontAlignY=38&desc=tRNA-derived%20fragment%20prediction%2C%20sub-classification%20%26%20target%20discovery&descAlignY=60&descSize=17" alt="PtRFXplorer banner"/>
+  **TtRFXplorer**
 </p>
 
 <p align="center">
