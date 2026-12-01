@@ -70,31 +70,6 @@ The two models can be used independently or chained: PredOFrags output feeds dir
 
 ---
 
-## Repository Structure
-
-```text
-PtRFXplorer/
-├── BindOrLie/                  # BindOrLie model folder (contents: see TODO below)
-├── PredOFrags/                 # PredOFrags model folder (contents: see TODO below)
-├── data/                       # training / benchmark data
-├── docs/                       # GitHub Pages documentation
-│   ├── _config.yml             # Jekyll configuration
-│   └── index.md                # documentation homepage
-├── example_data/               # small demo inputs
-├── model/
-│   ├── best_xgboost_trf_target_model.pkl   # pre-trained XGBoost target model
-│   ├── best_model_features.txt             # selected feature list
-│   ├── pr_curves_data.csv                  # precision-recall evaluation data
-│   └── roc_curves_data.csv                 # ROC evaluation data
-├── scripts/
-│   └── model_selector.py       # multi-model benchmarking and selection
-├── feature_extraction.py       # Step 1: 65-feature extraction for tRF-mRNA pairs
-├── model.py                    # Step 2: target prediction with trained XGBoost model
-├── requirements.txt
-├── LICENSE
-├── .gitignore
-└── README.md
-```
 
 > **TODO:** top-level layout above matches the repository. Contents of `BindOrLie/`, `PredOFrags/`, `data/`, `example_data/` and any extra files in `scripts/` were not visible; list them with `tree -L 2 BindOrLie PredOFrags data example_data scripts`. Confirm whether `best_model_features.txt` and the curve CSVs sit directly in `model/` or in a subfolder.
 
@@ -222,7 +197,8 @@ flowchart TD
     F --> G[5'-tRF]
     F --> H[3'-tRF]
     F --> I[i-tRF]
-    F --> J[5'/3'-tiRNA]
+    F --> J[5'/3'-tRF]
+    F --> J[Leader/Other]
     G & H & I & J --> K[Output table<br/>label, class, confidence]
 ```
 
