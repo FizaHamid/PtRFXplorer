@@ -6,14 +6,14 @@
   <img src="https://img.shields.io/badge/python-3.9%2B-blue?logo=python&logoColor=white" alt="Python"/>
   <img src="https://img.shields.io/badge/ML-deep%20learning-orange" alt="ML"/>
   <img src="https://img.shields.io/badge/domain-tRF%20biology-8A2BE2" alt="Domain"/>
-  <img src="https://img.shields.io/badge/models-BindOrLie%20%7C%20PredOFrags-success" alt="Models"/>
+  <img src="https://img.shields.io/badge/models-TargetBOOST%20%7C%20PredOFrags-success" alt="Models"/>
   <img src="https://img.shields.io/badge/license-MIT-lightgrey" alt="License"/> <!-- TODO: confirm license -->
   <img src="https://img.shields.io/badge/status-active-brightgreen" alt="Status"/>
 </p>
 
 <p align="center">
   <b>A unified toolkit for studying tRNA-derived fragments (tRFs):</b><br/>
-  <i>PredOFrags</i> finds and classifies them, <i>BindOrLie</i> predicts what they target.
+  <i>PredOFrags</i> finds and classifies them, <i>TargetBOOST</i> predicts what they target.
 </p>
 
 ---
@@ -26,7 +26,7 @@
 - [Installation](#installation)
 - [Usage](#usage)
   - [PredOFrags](#predofrags-usage)
-  - [BindOrLie](#bindorlie-usage)
+  - [TargetBOOST](#TargetBOOST-usage)
   - [End-to-end example](#end-to-end-example)
 - [Workflows](#workflows)
 - [Input and Output Formats](#input-and-output-formats)
@@ -45,9 +45,9 @@ tRNA-derived fragments (tRFs) are small non-coding RNAs cleaved from mature or p
 | Question | Model | Task |
 |---|---|---|
 | *Which small RNAs are tRFs, and what type are they?* | **PredOFrags** | tRF prediction and sub-classification |
-| *Which transcripts does a tRF bind?* | **BindOrLie** | tRF target prediction (bind vs. non-bind) |
+| *Which transcripts does a tRF bind?* | **TargetBOOST** | tRF target prediction (bind vs. non-bind) |
 
-The two models can be used independently or chained: PredOFrags output feeds directly into BindOrLie.
+The two models can be used independently or chained: PredOFrags output feeds directly into TargetBOOST.
 
 ---
 
@@ -60,7 +60,7 @@ The two models can be used independently or chained: PredOFrags output feeds dir
 - Sub-classifies predicted tRFs into types such as **5'-tRF, 3'-tRF, i-tRF, 5'-tiRNA (tRH), 3'-tiRNA** (<!-- TODO: confirm exact classes used -->).
 - Input: RNA/DNA sequences (FASTA). Output: per-sequence label, class and confidence score.
 
-### BindOrLie
+### TargetBOOST
 *Developed by Fiza.*
 
 - Predicts whether a given tRF binds a candidate target transcript region.
@@ -71,7 +71,7 @@ The two models can be used independently or chained: PredOFrags output feeds dir
 ---
 
 
-> **TODO:** top-level layout above matches the repository. Contents of `BindOrLie/`, `PredOFrags/`, `data/`, `example_data/` and any extra files in `scripts/` were not visible; list them with `tree -L 2 BindOrLie PredOFrags data example_data scripts`. Confirm whether `best_model_features.txt` and the curve CSVs sit directly in `model/` or in a subfolder.
+> **TODO:** top-level layout above matches the repository. Contents of `TargetBOOST/`, `PredOFrags/`, `data/`, `example_data/` and any extra files in `scripts/` were not visible; list them with `tree -L 2 TargetBOOST PredOFrags data example_data scripts`. Confirm whether `best_model_features.txt` and the curve CSVs sit directly in `model/` or in a subfolder.
 
 ---
 
@@ -90,7 +90,7 @@ conda activate ptrfxplorer
 pip install -r requirements.txt
 ```
 
-**Requirements:** Python 3.9+, plus the packages listed in `requirements.txt` (<!-- TODO: confirm; BindOrLie uses XGBoost -->). A GPU is optional but recommended for training.
+**Requirements:** Python 3.9+, plus the packages listed in `requirements.txt` (<!-- TODO: confirm; TargetBOOST uses XGBoost -->). A GPU is optional but recommended for training.
 
 ### HPC / SLURM (optional)
 
@@ -142,9 +142,9 @@ python PredOFrags/scripts/train.py \
 | `--model` | Path to trained model |
 | `--output` | Output TSV path |
 
-### BindOrLie Usage
+### TargetBOOST Usage
 
-BindOrLie is a two-step workflow. **Inputs:** `pairs.tsv` (query tRF-target pair list), `trfs.fasta` (tRF sequences), `transcripts.fasta` (reference target transcript / CDS sequences).
+TargetBOOST is a two-step workflow. **Inputs:** `pairs.tsv` (query tRF-target pair list), `trfs.fasta` (tRF sequences), `transcripts.fasta` (reference target transcript / CDS sequences).
 
 ```bash
 # Step 1: extract the 65 features for every candidate tRF-mRNA pair -> feature.tsv
@@ -203,7 +203,7 @@ flowchart TD
     G & H & I & J --> K[Output table<br/>label, class, confidence]
 ```
 
-### BindOrLie: tRF target prediction
+### TargetBOOST: tRF target prediction
 
 ```mermaid
 flowchart TD
@@ -225,7 +225,7 @@ flowchart TD
 flowchart LR
     A[Small RNA-seq /<br/>sequences] --> B[PredOFrags]
     B --> C[Classified tRFs]
-    C --> D[BindOrLie]
+    C --> D[TargetBOOST]
     E[Transcriptome] --> D
     D --> F[Predicted tRF-target<br/>interactions]
     F --> G[Downstream:<br/>GO / pathway analysis,<br/>experimental validation]
@@ -244,7 +244,7 @@ flowchart LR
 | seq_001 | tRF | 5'-tRF | 0.97 |
 | seq_002 | non-tRF | - | 0.91 |
 
-**BindOrLie output (TSV)**
+**TargetBOOST output (TSV)**
 
 | tRF_id | target_id | binding_probability | call |
 |---|---|---|---|
@@ -267,7 +267,7 @@ If you use PtRFXplorer, please cite:
 
 | Author | Contribution |
 |---|---|
-| **Fiza** | BindOrLie, tRF target prediction model |
+| **Fiza** | TargetBOOST, tRF target prediction model |
 | **Ananya** | PredOFrags, tRF prediction and sub-classification model |
 
 Contributions are welcome: fork the repository, create a feature branch, and open a pull request. Please open an issue first for major changes.
