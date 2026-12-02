@@ -54,15 +54,11 @@ The two models can be used independently or chained: PredOFrags output feeds dir
 ## The Two Models
 
 ### PredOFrags
-*Developed by Ananya.*
-
 - Predicts whether an input small RNA sequence is a tRF.
 - Sub-classifies predicted tRFs into types such as **5'-tRF, 3'-tRF, i-tRF, 5'-tiRNA (tRH), 3'-tiRNA** (<!-- TODO: confirm exact classes used -->).
 - Input: RNA/DNA sequences (FASTA). Output: per-sequence label, class and confidence score.
 
 ### TargetBOOST
-*Developed by Fiza.*
-
 - Predicts whether a given tRF binds a candidate target transcript region.
 - Input: tRF sequence and target (mRNA/UTR/CDS) sequence pairs. Output: binding probability and a binary call (**Bind** / **Lie**, i.e. non-binding).
 - Model: XGBoost classifier on **65 quantitative and categorical features** spanning six biological categories per tRF-mRNA pair, focused on **plant tRFs** with degradome-validated targets.
