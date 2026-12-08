@@ -62,7 +62,7 @@ The two models can be used independently or chained: PredOFrags output feeds dir
 - Predicts whether a given tRF binds a candidate target transcript region.
 - Input: tRF sequence and target (mRNA/UTR/CDS) sequence pairs. Output: binding probability and a binary call (**Bind** / **Lie**, i.e. non-binding).
 - Model: XGBoost classifier on **65 quantitative and categorical features** spanning six biological categories per tRF-mRNA pair, focused on **plant tRFs** with degradome-validated targets.
-- <!-- TODO: name the six feature categories and the training data source -->
+<!-- TODO: name the six feature categories and the training data source -->
 
 ---
 
